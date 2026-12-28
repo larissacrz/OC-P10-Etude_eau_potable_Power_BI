@@ -1,4 +1,4 @@
-# P10 - Etude sur l'eau potable
+# Etude sur l'accès à l'eau potable dans le monde
 
 ## Contexte
 
