@@ -102,7 +102,7 @@ Néanmoins, le manque d'accès aux services basiques touche encore 40 % à 60 % 
 
 En 2017, sur les 185 pays renseignés (parmi les 190 disponibles), 16 ont un accès basique inférieur ou égal à 60 %, 29 se situent entre 60 % et 80 %, et 140 dépassent les 80 %.
 
-<img src="/src/views_dashboard/1_monde.png" width="70%">
+<img src="/src/dashboard_views/1_monde.png" width="70%">
 
 Si l'on regarde maintenant les pays dont la situation politique est considérée comme instable, toujours en 2017, ils sont au nombre de 95 et représentent près des trois quarts de la population mondiale. 
 
@@ -110,7 +110,7 @@ Si l'on regarde maintenant les pays dont la situation politique est considérée
 
 L'instabilité politique joue donc un rôle important, surtout sur la mortalité due à l'insalubrité, mais on ne peut pas affirmer que ce soit l'unique facteur : la prise en charge médicale et l'accès aux soins sont également des enjeux majeurs.
 
-<img src="/src/views_dashboard/1_monde_instable.png" width="70%">
+<img src="/src/dashboard_views/1_monde_instable.png" width="70%">
 
 ---
 ### 2. Vue Continentale
