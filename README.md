@@ -1,4 +1,4 @@
-# Etude sur l'accès à l'eau potable dans le monde
+# Etude de l'accès à l'eau potable dans le monde
 
 ## Contexte
 
