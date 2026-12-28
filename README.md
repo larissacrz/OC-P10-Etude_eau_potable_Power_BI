@@ -4,49 +4,60 @@
 
 - Dans le cadre d'une mission pour une ONG fictive - **Drinking Water For All (DWFA)**, créer un tableau de bord (dashboard) interactif avec 3 vues dans Power BI pour visualiser les données relatives à l'accès à l'eau potable dans le monde. 
 
-<img src="/src/logo_max.png" width="70%">
+<img src="/src/logo_max.png" width="50%">
 
 ## Objectifs
 
-1. Obtenir une vision globale de l'accès à l'eau potable dans le monde.
-2. Identifier les pays les plus en difficulté et où cibler les efforts en priorité.
+1. Obtenir une vision globale de l'accès à l'eau potable dans le monde (2000-2017).
+2. Identifier les pays les plus en difficulté pour cibler les interventions prioritaires.
+3. Orienter l'action selon les 3 domaines d'expertise de **DWFA** : Création de services, Modernisation, Consulting.
 
 ## Besoins métier
 
-[Tableau de cadrage des besoins](/documentation/projet_scope.md)
+Consulter : [Tableau de cadrage des besoins](/documentation/project_scope.md)
 
 ## Données
 
 5 tables disponibles depuis la base de données publique de la FAO :
 
-- BasicAndSafelyManagedDrinkingWaterServices 
+<table>
+    <tr>
+        <th>Table</th>
+        <th>Périmètre</th>
+        <th>Dimensions</th>
+    </tr>
+    <tr>
+        <td>BasicAndSafelyManagedDrinkingWaterServices</td>
+        <td>2000 - 2017</td>
+        <td>10476 lignes, 5 colonnes</td>
+    </tr>
+    <tr>
+        <td>MortalityRateAttributedToWater</td>
+        <td>2016</td>
+        <td>549 lignes, 5 colonnes</td>
+    </tr>
+    <tr>
+        <td>PoliticalStability</td>
+        <td>2000 - 2017 (les données pour l'année 2001 ne sont pas disponibles)</td>
+        <td>3526 lignes, 4 colonnes</td>
+    </tr>
+    <tr>
+        <td>Population (en milliers)</td>
+        <td>2000 - 2018</td>
+        <td>20914 lignes, 4 colonnes</td>
+    </tr>
+    <tr>
+        <td>RegionCountry</td>
+        <td>Référentiel</td>
+        <td>194 lignes, 2 colonnes</td>
+    </tr>
+</table>
 
-Dimensions : 10476 lignes, 5 colonnes
-Périmètre : 2000 - 2017  
-
-- MortalityRateAttributedToWater 
-
-Dimensions : 549 lignes, 5 colonnes
-Périmètre : 2016
-
-- PoliticalStability 
-
-Dimensions : 3526 lignes, 4 colonnes
-Périmètre : 2000 - 2017 (les données pour l'année 2001 ne sont pas disponibles)
-
-- Population (en milliers)
-
-Dimensions : 20914 lignes, 4 colonnes
-Périmètre : 2000 - 2018
-
-- RegionCountry
-
-Dimensions : 194 lignes, 2 colonnes
 
 ### Préparation dans Power Query
 
 - Première ligne promue en en-tête quand nécessaire
-- Changement des type des données quand nécessaire
+- Changement des types des données quand nécessaire
 - Présence des valeurs manquantes dans les métriques (laissées telles quelles)
 - Harmonisation du nom de pays suite à une vérification entre les tables (fusionner une requête depuis la table `RegionCountry`)
 - Exclusion des régions administratives de la Chine (Hong Kong, Macao, Taïwan) pour éviter le double comptage avec la Chine continentale (China, mainland)
@@ -154,21 +165,22 @@ En filtrant sur les pays stables, le Bénin et la Zambie présentent des taux de
 Ces trois pays sont les cibles prioritaires où **DWFA** doit intervenir en consulting pour corriger cette mortalité trop élevée et améliorer l'accessibilité à l'eau potable. 
 
 * **Définitions** :
+
 - Services basiques (at least basic) = Eau potable accessible en moins de 30 minutes (aller-retour).
 - Services de qualité (safely managed) = Sous-ensemble des services basiques où l'eau est disponible à domicile, à tout moment et exempte de contamination.
 
 ## Contraintes/limites 
 
-- Couverture temporelle inégale : Les données de mortalité (MortalityRateAttributedToWater) ne sont pas disponibles que pour l'année 2016, et l'indice de stabilité politique est absent pour l'année 2001.
+- Couverture temporelle inégale : Les données de mortalité (MortalityRateAttributedToWater) ne sont disponibles que pour l'année 2016, et l'indice de stabilité politique est absent pour l'année 2001.
 - Valeurs manquantes sur les services de qualité : L'indicateur *Safely managed* est nettement moins renseigné que les services basiques, ce qui limite l'analyse détaillée de la qualité pour certains pays.
 - Agrégation des métriques : L'utilisation de moyennes pondérées par la population a été nécessaire pour éviter qu'un petit pays ait le même poids qu'un pays très peuplé dans les vues mondiale et continentale. 
 
 ## Conclusion
 
 Ce tableau de bord permet à **DFWA** de passer d'un constat global à un ciblage opérationnel précis par domaine d'expertise :
-- Création de services : Prioriser les pays fortement ruraux avec un accès basique critique (ex. Tchad, Soudan du Sud, Ethiopie, Papouasie-Nouvelle-Guinée).
-- Modernisation : Accompagner les pays disposant déjà d'un réseau basique, mais en retard sur la qualité (ex. Ouganda, Sierra Leone, Ethiopie, Nigéria).
-- Consulting : Cibler les pays politiquement stables où les politiques publiques manquent encore d'efficacité sanitaire (ex. Bénin, Zambie, Comores).
+- **Création de services** : Prioriser les pays fortement ruraux avec un accès basique critique (ex. Tchad, Soudan du Sud, Ethiopie, Papouasie-Nouvelle-Guinée).
+- **Modernisation des infrastructures** : Accompagner les pays disposant déjà d'un réseau basique, mais en retard sur la qualité (ex. Ouganda, Sierra Leone, Ethiopie, Nigéria).
+- **Consulting** : Cibler les pays politiquement stables où les politiques publiques manquent encore d'efficacité sanitaire (ex. Bénin, Zambie, Comores).
 
 ## Compétences mobilisées 
 
@@ -178,7 +190,7 @@ Ce tableau de bord permet à **DFWA** de passer d'un constat global à un ciblag
 - Rendre les données accessibles et compréhensibles. 
 
 ## Environnement de travail
-- VS Code (analyse exploratoire - EDA)
+- VS Code (analyse exploratoire - EDA/Python)
 - Power BI (dashboard)
 - Power Query (transformations)
 - Git/GitHub (dépôt et publication)
